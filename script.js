@@ -1,94 +1,79 @@
 (function () {
   'use strict';
-  var $ = function (s, c) { return (c || document).querySelector(s); };
-  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var WA = '917597616454';
+  var one = function (selector, root) { return (root || document).querySelector(selector); };
+  var all = function (selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); };
+  var whatsappNumber = '917597616454';
 
-  var year = $('#year');
-  if (year) year.textContent = new Date().getFullYear();
+  var year = one('#current-year');
+  if (year) year.textContent = String(new Date().getFullYear());
 
-  var toggle = $('#toggle');
-  var nav = $('#nav');
-  function closeNav() {
-    if (!nav || !toggle) return;
-    nav.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
+  var menuButton = one('#menu-toggle');
+  var nav = one('#primary-nav');
+  function closeMenu() {
+    if (!menuButton || !nav) return;
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation');
+    nav.classList.remove('is-open');
   }
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
+  if (menuButton && nav) {
+    menuButton.addEventListener('click', function () {
+      var expanded = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!expanded));
+      menuButton.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+      nav.classList.toggle('is-open', !expanded);
     });
-    $$('a', nav).forEach(function (a) { a.addEventListener('click', closeNav); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
-
-    var links = $$('a', nav);
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          links.forEach(function (a) {
-            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
-          });
-        });
-      }, { rootMargin: '-42% 0px -52% 0px' });
-      ['top', 'services', 'about', 'portfolio', 'process', 'contact'].forEach(function (id) {
-        var section = document.getElementById(id);
-        if (section) io.observe(section);
-      });
-    }
+    all('a', nav).forEach(function (link) { link.addEventListener('click', closeMenu); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeMenu();
+    });
+    window.addEventListener('resize', function () {
+      if (window.matchMedia('(min-width: 761px)').matches) closeMenu();
+    });
   }
 
-  var serviceSelect = $('#service');
-  $$('[data-service]').forEach(function (link) {
+  var serviceSelect = one('#service');
+  all('[data-service]').forEach(function (link) {
     link.addEventListener('click', function () {
       if (serviceSelect) serviceSelect.value = link.getAttribute('data-service');
     });
   });
 
-  var form = $('#form');
-  var note = $('#note');
-  if (!form || !serviceSelect) return;
-
-  function setError(id, message) {
-    var field = document.getElementById(id);
-    var error = $('#e-' + id);
-    if (!field || !error) return !message;
-    error.textContent = message;
-    field.setAttribute('aria-invalid', message ? 'true' : 'false');
-    if (message) field.setAttribute('aria-describedby', 'e-' + id);
-    else field.removeAttribute('aria-describedby');
-    return !message;
+  var form = one('#enquiry-form');
+  if (!form) return;
+  var status = one('#form-status');
+  function validateField(id, errorId, message, valid) {
+    var field = one('#' + id);
+    var error = one('#' + errorId);
+    if (!field || !error) return true;
+    error.textContent = valid ? '' : message;
+    field.setAttribute('aria-invalid', valid ? 'false' : 'true');
+    if (valid) field.removeAttribute('aria-describedby');
+    else field.setAttribute('aria-describedby', errorId);
+    return valid;
   }
-
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    var name = $('#name').value.trim();
-    var phone = $('#phone').value.replace(/[\s-]/g, '');
+    var name = one('#full-name').value.trim();
+    var rawPhone = one('#mobile').value.trim();
+    var phone = rawPhone.replace(/[\s()-]/g, '');
     var service = serviceSelect.value;
-    var message = $('#message').value.trim();
-
-    var valid = [
-      setError('name', name ? '' : 'Please enter your name.'),
-      setError('phone', /^(\+?91)?[6-9]\d{9}$/.test(phone) ? '' : 'Enter a valid 10-digit Indian mobile number.'),
-      setError('service', service ? '' : 'Please select a service.')
-    ].every(Boolean);
-
-    if (!valid) {
-      var firstInvalid = $('[aria-invalid=true]', form);
+    var details = one('#details').value.trim();
+    var phoneDigits = phone.replace(/^\+91/, '').replace(/^91(?=\d{10}$)/, '');
+    var validName = validateField('full-name', 'name-error', 'Please enter your name.', name.length >= 2);
+    var validPhone = validateField('mobile', 'phone-error', 'Enter a valid 10-digit Indian mobile number.', /^[6-9]\d{9}$/.test(phoneDigits));
+    var validService = validateField('service', 'service-error', 'Please select a service.', Boolean(service));
+    if (!validName || !validPhone || !validService) {
+      var firstInvalid = one('[aria-invalid="true"]', form);
       if (firstInvalid) firstInvalid.focus();
       return;
     }
-
-    var enquiry = 'Hi DD PRIME, I would like to enquire about ' + service +
-      '.\nName: ' + name + '\nWhatsApp: ' + phone +
-      (message ? '\nMessage: ' + message : '');
-    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(enquiry);
-    var opened = window.open(url, '_blank', 'noopener');
-    if (note) {
-      note.textContent = opened
-        ? 'WhatsApp opened. Press Send there to deliver your enquiry.'
-        : 'Your enquiry is ready. Please allow pop-ups and try again.';
-    }
+    var message = 'Hi DD PRIME, I would like to enquire about: ' + service +
+      '\nName: ' + name + '\nWhatsApp: ' + phoneDigits +
+      (details ? '\nRequirement: ' + details : '');
+    var url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message);
+    var opened = window.open(url, '_blank', 'noopener,noreferrer');
+    if (status) status.textContent = opened
+      ? 'WhatsApp opened in a new tab. Review your message and press Send.'
+      : 'Your browser blocked the new tab. Please allow pop-ups or use the WhatsApp link on this page.';
   });
 }());
