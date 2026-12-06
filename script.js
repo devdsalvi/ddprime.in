@@ -27,7 +27,7 @@
       if (event.key === 'Escape') closeMenu();
     });
     window.addEventListener('resize', function () {
-      if (window.matchMedia('(min-width: 761px)').matches) closeMenu();
+      if (window.matchMedia('(min-width: 901px)').matches) closeMenu();
     });
   }
 
@@ -54,8 +54,7 @@
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     var name = one('#full-name').value.trim();
-    var rawPhone = one('#mobile').value.trim();
-    var phone = rawPhone.replace(/[\s()-]/g, '');
+    var phone = one('#mobile').value.trim().replace(/[\s()-]/g, '');
     var service = serviceSelect.value;
     var details = one('#details').value.trim();
     var phoneDigits = phone.replace(/^\+91/, '').replace(/^91(?=\d{10}$)/, '');
@@ -71,9 +70,7 @@
       '\nName: ' + name + '\nWhatsApp: ' + phoneDigits +
       (details ? '\nRequirement: ' + details : '');
     var url = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message);
-    var opened = window.open(url, '_blank', 'noopener,noreferrer');
-    if (status) status.textContent = opened
-      ? 'WhatsApp opened in a new tab. Review your message and press Send.'
-      : 'Your browser blocked the new tab. Please allow pop-ups or use the WhatsApp link on this page.';
+    window.open(url, '_blank');
+    if (status) status.textContent = 'A WhatsApp message is ready in a new tab. Review it and press Send. If it did not open, use the WhatsApp link on this page.';
   });
 }());
