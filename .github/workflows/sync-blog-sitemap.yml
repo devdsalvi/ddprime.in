@@ -26,37 +26,39 @@ jobs:
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          const base = 'https://www.ddprime.in';
-          const endpoint = process.env.SUPABASE_URL + '/rest/v1/blog_posts?select=slug,published_at,updated_at,created_at&status=eq.published&order=published_at.desc';
-          const response = await fetch(endpoint, {
-            headers: {
-              apikey: process.env.SUPABASE_PUBLISHABLE_KEY,
-              Authorization: 'Bearer ' + process.env.SUPABASE_PUBLISHABLE_KEY
+          (async () => {
+            const base = 'https://www.ddprime.in';
+            const endpoint = process.env.SUPABASE_URL + '/rest/v1/blog_posts?select=slug,published_at,updated_at,created_at&status=eq.published&order=published_at.desc';
+            const response = await fetch(endpoint, {
+              headers: {
+                apikey: process.env.SUPABASE_PUBLISHABLE_KEY,
+                Authorization: 'Bearer ' + process.env.SUPABASE_PUBLISHABLE_KEY
+              }
+            });
+            if (!response.ok) {
+              throw new Error('Supabase returned ' + response.status + ': ' + await response.text());
             }
-          });
-          if (!response.ok) {
-            throw new Error('Supabase returned ' + response.status + ': ' + await response.text());
-          }
-          const posts = await response.json();
-          const fixed = [
-            { loc: base + '/', lastmod: null },
-            { loc: base + '/blog.html', lastmod: null },
-            { loc: base + '/privacy-policy.html', lastmod: null }
-          ];
-          const xmlEscape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
-          const entries = fixed.concat(posts.map(post => ({
-            loc: base + '/blog-post.html?slug=' + encodeURIComponent(post.slug),
-            lastmod: post.updated_at || post.published_at || post.created_at || null
-          })));
-          const body = [
-            '<?xml version="1.0" encoding="UTF-8"?>',
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-            ...entries.map(entry => '  <url><loc>' + xmlEscape(entry.loc) + '</loc>' + (entry.lastmod ? '<lastmod>' + new Date(entry.lastmod).toISOString().slice(0, 10) + '</lastmod>' : '') + '</url>'),
-            '</urlset>',
-            ''
-          ].join('\n');
-          fs.writeFileSync('sitemap.xml', body);
-          console.log('Generated sitemap with ' + entries.length + ' URLs (' + posts.length + ' published posts).');
+            const posts = await response.json();
+            const fixed = [
+              { loc: base + '/', lastmod: null },
+              { loc: base + '/blog.html', lastmod: null },
+              { loc: base + '/privacy-policy.html', lastmod: null }
+            ];
+            const xmlEscape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
+            const entries = fixed.concat(posts.map(post => ({
+              loc: base + '/blog-post.html?slug=' + encodeURIComponent(post.slug),
+              lastmod: post.updated_at || post.published_at || post.created_at || null
+            })));
+            const body = [
+              '<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+              ...entries.map(entry => '  <url><loc>' + xmlEscape(entry.loc) + '</loc>' + (entry.lastmod ? '<lastmod>' + new Date(entry.lastmod).toISOString().slice(0, 10) + '</lastmod>' : '') + '</url>'),
+              '</urlset>',
+              ''
+            ].join('\n');
+            fs.writeFileSync('sitemap.xml', body);
+            console.log('Generated sitemap with ' + entries.length + ' URLs (' + posts.length + ' published posts).');
+          })().catch(error => { console.error(error); process.exit(1); });
           NODE
 
       - name: Commit sitemap when changed
