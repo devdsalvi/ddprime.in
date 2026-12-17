@@ -6,7 +6,7 @@
 
   // Cards: mouse ke saath 3D tilt
   if (matchMedia('(hover: hover)').matches) {
-    all('.service-card,.benefit-grid article,.process-grid article,.hero-panel,.enquiry-form').forEach(function (el) {
+    all('.service-card,.benefit-grid article,.process-grid article,.hero-panel,.enquiry-form,.about-visual').forEach(function (el) {
       var k = el.matches('.enquiry-form') ? 4 : 12;
       el.classList.add('fx-tilt');
       el.addEventListener('pointermove', function (e) {
