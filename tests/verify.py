@@ -54,6 +54,10 @@ assert len(set(titles))==len(NEW) and len(set(descs))==len(NEW),'metadata unique
 count=0
 for route,h in pages.items():
  for tag,attrs in h.tags:
+  if 'srcset' in attrs:
+   for candidate in attrs['srcset'].split(','):
+    source=candidate.strip().split()[0]
+    assert file_for(urlsplit(source).path).is_file(),(route,'missing responsive image',source)
   for key in ('href','src'):
    if key not in attrs:continue
    u=urlsplit(attrs[key]);p=u.path

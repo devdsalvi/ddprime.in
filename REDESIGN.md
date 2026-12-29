@@ -5,7 +5,7 @@ The owner has authorised the production launch, omitting unfinished policy pages
 ## Design and functionality
 
 - Vanilla HTML/CSS/JavaScript. The existing logo is retained; an optimised WebP is used by the redesigned pages. Brand palette: #0B2A5B, #D91E2E and white.
-- The hero uses CSS perspective, depth, shadows and illustrative digital/legal panels. Desktop pointer effects are activated only in view/after idle; mobile uses a lighter static composition. Reduced motion disables animations and tilting.
+- The Sapphire 3D theme uses a generated, high-resolution CGI digital/legal hero illustration (1448×1086), with matching navy studio-light gradients and depth on public service, portfolio and legacy public pages. Two optimized WebP sizes (1448 and 720 pixels wide) allow responsive delivery. Desktop pointer effects are activated only in view/after idle; mobile uses a static composition. Reduced motion disables animations and tilting.
 - Website and Shopify development share one service page, matching the six requested keyword destinations. Legacy business registrations and tender support are still offered through the homepage/contact flow.
 - The enquiry form prepares a WhatsApp draft on the browser; it does not transmit submissions to a DD PRIME backend. The person decides whether to send the draft. Phone is optional to minimise data collection. No sensitive records should be submitted in it.
 - The existing Supabase-backed blog, blog URLs, administration page, small-business page, and legacy CSS/JS are retained. Blog Open Graph metadata is supplemented; article metadata is still dependent on the existing client-side fetch.
@@ -28,7 +28,7 @@ Open http://localhost:8080/ to inspect the static pages. Do not enable or use th
 
 The static QA suite checks local href/src targets, preserved homepage fragments, unique metadata, canonical URLs, H1 counts, labels, image alt text, valid JSON-LD and sitemap membership. The JS test mocks the DOM and WhatsApp destination to verify message construction, validation and service preselection without sending a message.
 
-Initial homepage assets (uncompressed): roughly 56 KB total for HTML, CSS, JS and the new logo WebP, excluding HTTP headers. No remote fonts, analytics, webgl or third-party libraries on the redesigned homepage. The existing blog still uses third-party dependencies.
+Initial homepage assets (uncompressed): roughly 151 KB total with the full-resolution hero WebP or 90 KB with the smaller responsive hero WebP, including HTML, CSS, JS and the logo and excluding HTTP headers. The browser chooses a source based on viewport and pixel density. No remote fonts, analytics, webgl or third-party libraries on the redesigned homepage. The existing blog still uses third-party dependencies.
 
 ## Production follow-up
 
