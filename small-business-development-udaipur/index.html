@@ -45,6 +45,13 @@
     footer{background:#081d3e;color:#dbe4f1;padding:28px 0;font-size:14px}footer a{color:white}
     .float{position:fixed;right:16px;bottom:16px;background:#168b50;color:white;padding:12px 17px;border-radius:30px;font-weight:700;box-shadow:0 4px 16px #0003;z-index:8}
     @media(max-width:760px){.nav{align-items:flex-start;flex-direction:column;padding:13px 0}.navlinks{gap:11px}.navlinks a{font-size:13px}.hero{padding:55px 0}.hero p{font-size:16px}section{padding:46px 0}.grid,.steps{grid-template-columns:1fr}}
+
+    /* Match the premium public theme, preserving the existing content and navigation. */
+    .hero{background:radial-gradient(ellipse at 85% 10%,#23569c70,transparent 58%),linear-gradient(135deg,#061427,#0b2a5b);border-bottom:1px solid #213b65}
+    .card,.step{border:1px solid #dde6f1;border-radius:20px;background:linear-gradient(150deg,#fff 72%,#edf3fa);box-shadow:0 12px 30px #0b2a5b0b}
+    .card{transition:box-shadow .25s,border-color .25s}
+    .card:hover{border-color:#a7bcda;box-shadow:0 22px 45px #0b2a5b15}
+    @media(prefers-reduced-motion:reduce){.card{transition:none}}
   </style>
   <script type="application/ld+json">
   {
