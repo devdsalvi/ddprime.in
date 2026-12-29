@@ -1,6 +1,6 @@
-# DD PRIME redesign (review branch only)
+# DD PRIME redesign (production release)
 
-This branch is an approval-ready **development preview**, not a production release. Do not merge until the launch checklist is complete.
+The owner has authorised the production launch, omitting unfinished policy pages and portfolio screenshot placeholders. Outstanding verification and approved policy text remain follow-up work.
 
 ## Design and functionality
 
@@ -9,8 +9,8 @@ This branch is an approval-ready **development preview**, not a production relea
 - Website and Shopify development share one service page, matching the six requested keyword destinations. Legacy business registrations and tender support are still offered through the homepage/contact flow.
 - The enquiry form prepares a WhatsApp draft on the browser; it does not transmit submissions to a DD PRIME backend. The person decides whether to send the draft. Phone is optional to minimise data collection. No sensitive records should be submitted in it.
 - The existing Supabase-backed blog, blog URLs, administration page, small-business page, and legacy CSS/JS are retained. Blog Open Graph metadata is supplemented; article metadata is still dependent on the existing client-side fetch.
-- No testimonials, client results, ranking claims, or unsupported metrics. Portfolio entries are founder-work examples, with the requested screenshot placeholders.
-- Terms and refund pages are visibly unfinished, marked noindex, and intentionally excluded from the XML sitemap. Existing privacy policy substance is retained; an outdated Google Fonts reference has been updated to describe the verified redesigned font and legacy blog dependencies. Owner review is still required.
+- No testimonials, client results, ranking claims, or unsupported metrics. Portfolio entries are founder-work examples, without unapproved image placeholders.
+- Terms and refund pages have been omitted pending approved wording, and are intentionally excluded from navigation and the XML sitemap. Existing privacy policy substance is retained; an outdated Google Fonts reference has been updated to describe the verified redesigned font and legacy blog dependencies. Owner review is still required.
 - Existing sitemap article slugs are preserved. The blog sitemap-sync workflow's fixed URL list includes the new indexable destinations so it will not erase them after a future approved merge. No schedule or workflow triggers changed.
 
 ## Local verification
@@ -30,7 +30,7 @@ The static QA suite checks local href/src targets, preserved homepage fragments,
 
 Initial homepage assets (uncompressed): roughly 56 KB total for HTML, CSS, JS and the new logo WebP, excluding HTTP headers. No remote fonts, analytics, webgl or third-party libraries on the redesigned homepage. The existing blog still uses third-party dependencies.
 
-## Before production
+## Production follow-up
 
 - Verify responsive layouts on real phones, keyboard navigation, screen readers, mail and WhatsApp handoff. Run Lighthouse mobile and desktop on the actual Vercel preview. LCP <2.5s, CLS <0.1, INP <200ms are targets, not measured claims.
 - Check indexable URLs in Search Console after approved deployment. FAQ markup is supplied for semantic clarity; Google rich results are not guaranteed.
@@ -38,4 +38,4 @@ Initial homepage assets (uncompressed): roughly 56 KB total for HTML, CSS, JS an
 - Approve terms and refund wording and review privacy policy, tax/legal scope, exact business address, hours, and any professional qualifications. No unverified address/hours/qualifications are in schema.
 - Verify production blog fetching, admin authentication, and Supabase RLS policies separately. No backend or authentication changes are included.
 - Consider consent-aware analytics after deciding on provider and privacy requirements. Suggested events: service view, WhatsApp CTA click, call click, email click, enquiry draft preparation. Never collect names, phone numbers, or message contents in analytics. No analytics tracker is installed.
-- Keep the existing domain and production deployment unchanged until explicitly authorised. Vercel should make a branch preview via the existing GitHub integration; verify its deployment status and all routes before merge.
+- Production deployment was explicitly authorised through the existing domain and GitHub/Vercel integration. Verify deployment status and public routes.

@@ -6,7 +6,7 @@ from collections import Counter
 import json, xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 HOST='www.ddprime.in'
-NEW=['/','/website-development-udaipur/','/digital-marketing-udaipur/','/seo-services-udaipur/','/gst-registration-udaipur/','/itr-filing-udaipur/','/trademark-registration-udaipur/','/portfolio/','/privacy-policy.html','/terms/','/refund/']
+NEW=['/','/website-development-udaipur/','/digital-marketing-udaipur/','/seo-services-udaipur/','/gst-registration-udaipur/','/itr-filing-udaipur/','/trademark-registration-udaipur/','/portfolio/','/privacy-policy.html']
 LEGACY=['/blog.html','/blog-post.html','/small-business-development-udaipur/','/admin.html']
 class HTML(HTMLParser):
  def __init__(self,text):
@@ -69,10 +69,10 @@ for route,h in pages.items():
 sitemap=ET.parse(ROOT/'sitemap.xml')
 locs=[x.text for x in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 assert len(locs)==len(set(locs))
-for route in NEW[:-2]+['/blog.html','/small-business-development-udaipur/']:
+for route in NEW+['/blog.html','/small-business-development-udaipur/']:
  assert 'https://'+HOST+route in locs,(route,'missing sitemap URL')
-for route in NEW[-2:]:
- assert 'noindex' in pages[route].meta('robots') and 'https://'+HOST+route not in locs
+for route in ['/terms/','/refund/']:
+ assert not file_for(route).is_file() and 'https://'+HOST+route not in locs
 for loc in locs:
  assert file_for(urlsplit(loc).path).is_file(),loc
 assert 'Disallow: /admin.html' in (ROOT/'robots.txt').read_text()
