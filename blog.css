@@ -8,3 +8,17 @@
 .blog-card:hover{border-color:#afc4e2;box-shadow:0 22px 42px #0b2a5b1a}
 .article .article-cover{border-radius:20px;box-shadow:0 14px 35px #0b2a5b19}
 @media(prefers-reduced-motion:reduce){.blog-card{transition:none}.blog-card:hover{transform:none}}
+/* Local, Latin-subset SIL OFL fonts. System fallbacks handle other scripts. */
+@font-face{font-family:"DD Inter";src:url("/assets/fonts/inter-regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"DD Inter";src:url("/assets/fonts/inter-bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"DD Poppins";src:url("/assets/fonts/poppins-bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+
+/* Match the DD PRIME logo theme and typography on public blog views. */
+body:not(.admin-body){font-family:"DD Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body:not(.admin-body) h1,body:not(.admin-body) h2,body:not(.admin-body) h3{font-family:"DD Poppins","DD Inter",system-ui,Arial,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.18}
+.blog-hero{background:radial-gradient(ellipse at 80% 15%,#0865cc70,transparent 55%),linear-gradient(125deg,#061427,#0b2a5b)}
+.blog-hero .eyebrow{color:#ffd773}
+.blog-card a,.back-link{color:#0756b5}
+.blog-card{transition:transform .16s cubic-bezier(.2,.7,.2,1),box-shadow .2s,border-color .2s}
+.blog-card:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.blog-card{transition:none}.blog-card:hover{transform:none}}

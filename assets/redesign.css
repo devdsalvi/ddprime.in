@@ -136,3 +136,128 @@
 @media(prefers-reduced-motion:reduce){
   .hero-visual-hd.motion-ready .hero-art img,.service-card.tilt-ready:hover{transform:none!important;transition:none!important}
 }
+/* Local, Latin-subset SIL OFL fonts. System fallbacks handle other scripts. */
+@font-face{font-family:"DD Inter";src:url("/assets/fonts/inter-regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"DD Inter";src:url("/assets/fonts/inter-bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"DD Poppins";src:url("/assets/fonts/poppins-bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+
+/* DD PRIME brand motion — balance the logo's blue, red, green and gold. */
+:root{
+  --navy:#0b2a5b;--navy-deep:#06172e;
+  --blue:#0865cc;--red:#d51b2a;--red-dark:#aa1322;--green:#007a3d;--gold:#ffc22e;
+  --brand-border:linear-gradient(90deg,#ed1b24 0 24%,#0874e8 24% 49%,#00954c 49% 74%,#ffbf13 74% 100%);
+  --heading-font:"DD Poppins","DD Inter",system-ui,Arial,sans-serif;
+  font-family:"DD Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color:#162841;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
+  --quick:140ms;--smooth:260ms;--ease:cubic-bezier(.2,.7,.2,1);
+}
+h1,h2,h3{font-family:var(--heading-font);font-weight:700;letter-spacing:-.035em;line-height:1.17;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.5vw,4.65rem)}
+h2{font-size:clamp(1.85rem,3.8vw,3.1rem)}
+h3{line-height:1.24}
+p{letter-spacing:-.01em}
+.lead{font-size:clamp(1rem,1.5vw,1.16rem);line-height:1.75}
+.eyebrow,.category-heading{font-weight:700;letter-spacing:.085em}
+.eyebrow{color:#0756b5}
+.category-heading{letter-spacing:0}
+.category-heading span{background:var(--blue)}
+.category-heading.legal span{background:var(--green)}
+.site-header{box-shadow:0 10px 30px #0b2a5b0a}
+.site-header::after,.site-footer::before{content:"";display:block;height:3px;background:var(--brand-border);pointer-events:none}
+.site-header::after{position:absolute;inset:auto 0 0}
+.site-footer{position:relative}
+.site-footer::before{position:absolute;inset:0 0 auto}
+.site-nav a{transition:color var(--quick) var(--ease)}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:#0756b5}
+.site-nav a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+.btn{font-weight:700;letter-spacing:-.01em;border-radius:11px;transition:background-color var(--quick),color var(--quick),border-color var(--quick),transform var(--quick) var(--ease),box-shadow var(--quick)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(130deg,#d51b2a,#b61927);box-shadow:0 7px 18px #d51b2a26;border-color:#c71625}
+.btn-primary:hover{background:#ae1321}
+.hero,.page-hero{
+  background:radial-gradient(ellipse at 78% 14%,#0963cf6b,transparent 52%),
+             radial-gradient(ellipse at 14% 92%,#007a3c25,transparent 50%),
+             linear-gradient(128deg,#061427 0%,#092652 58%,#071a3d 100%);
+}
+.hero-copy h1,.page-hero h1{text-shadow:none;letter-spacing:-.045em;line-height:1.12}
+.hero-copy .accent{color:#a3d9ff}
+@supports((background-clip:text) or (-webkit-background-clip:text)){
+  .hero-copy .accent{
+    background:linear-gradient(92deg,#d1e9ff 0%,#79c5ff 60%,#a3e5d5 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+}
+.hero .eyebrow,.page-hero .eyebrow{color:#ffd773}
+.hero .location::before{border-color:#73e1a3}
+.hero .lead,.page-hero .lead{color:#e3edfc}
+.hero-visual.hero-visual-hd{
+  border-color:#82bbf26b;
+  box-shadow:0 26px 72px #020b1980,0 0 36px #409bff26,inset 0 1px 0 #ffffff20;
+}
+.hero-visual-hd::after{
+  border:0;border-radius:inherit;
+  box-shadow:inset 0 1px 0 #ffffff38,inset 0 -1px 0 #7ad99638,inset 1px 0 0 #ffbd3130,inset -1px 0 0 #ed1b2436;
+}
+.hero-visual-hd.motion-ready .hero-art img{
+  transition:none;
+  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.025);
+}
+a.btn-primary[href^="https://wa.me/"],#enquiry-form .btn-primary{
+  background:linear-gradient(135deg,#008144,#006d38);border-color:#008247;box-shadow:0 4px 0 #004926,0 10px 20px #007a3d29;color:#fff;
+}
+a.btn-primary[href^="https://wa.me/"]:hover,#enquiry-form .btn-primary:hover{background:#006b36;box-shadow:0 4px 0 #004926,0 13px 25px #007a3d36}
+a.btn-primary[href^="https://wa.me/"]:active,#enquiry-form .btn-primary:active{box-shadow:0 1px 0 #004926,0 6px 15px #007a3d29}
+.site-header a.btn-primary[href^="https://wa.me/"]{background:linear-gradient(130deg,#d51b2a,#b61927);border-color:#c71625;box-shadow:0 5px 16px #d51b2a26}
+.site-header a.btn-primary[href^="https://wa.me/"]:hover{background:#ae1321}
+.trust-line{background:linear-gradient(90deg,#0b2a5b,#0b3a76,#0b2a5b)}
+.trust-grid div::before{color:#8fe6b6}
+.section-soft{background:radial-gradient(ellipse at 95% 0%,#e5f0ff,transparent 62%),#f6f9fd}
+.service-card,.detail-card,.process-card,.portfolio-card{border-radius:20px;border-color:#d9e6f3;box-shadow:0 9px 26px #0d3a6c0a,inset 0 1px 0 #fff}
+.service-card{transition:border-color var(--smooth),box-shadow var(--smooth)}
+.service-card:hover{border-color:#a0c0e7;box-shadow:0 16px 36px #0b2a5b18}
+.service-card.tilt-ready,.service-card.tilt-ready:hover{
+  transform:perspective(1100px) translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+}
+.service-icon{background:linear-gradient(135deg,#1380f4,#08469c);color:white;border-color:#3989e1;box-shadow:0 4px 0 #07377e,0 9px 18px #0c62c426,inset 0 1px 0 #ffffff40}
+.service-card:nth-child(2) .service-icon:not(.red){background:linear-gradient(140deg,#109d51,#00743b);border-color:#42b975;box-shadow:0 4px 0 #005329,0 9px 18px #007a3d25,inset 0 1px 0 #ffffff40}
+.service-card:nth-child(3) .service-icon:not(.red){background:linear-gradient(140deg,#ffda70,#ffbf19);border-color:#e7a821;color:#162841;text-shadow:none;box-shadow:0 4px 0 #bb860e,0 9px 18px #d6a52124,inset 0 1px 0 #ffffff65}
+.service-icon.red{background:linear-gradient(140deg,#f14851,#c0162c);border-color:#e55b62;box-shadow:0 4px 0 #8e1020,0 9px 18px #d91e2e22,inset 0 1px 0 #ffffff40}
+.service-card:nth-child(3n + 1)::before{background:linear-gradient(90deg,transparent,#0874e873,transparent)}
+.service-card:nth-child(3n + 2)::before{background:linear-gradient(90deg,transparent,#00954c65,transparent)}
+.service-card:nth-child(3n)::before{background:linear-gradient(90deg,transparent,#ffbf1380,transparent)}
+.btn-link{color:#0756b5;text-decoration-color:#abc9ec}
+.btn-link:hover{color:#0b2a5b}
+.faq-list summary::after{color:var(--blue)}
+.contact,.mini-cta{background:radial-gradient(ellipse at 90% 0%,#0865cc65,transparent 58%),linear-gradient(135deg,#06172e,#0b2a5b)}
+.contact .eyebrow{color:#ffd773}
+.contact-item span{color:#bfdbfe}
+.field input,.field textarea,.field select{font-size:1rem;border-radius:10px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#0865cc;outline-color:#0865cc}
+.form-panel{border-radius:22px}
+.form-panel h3{letter-spacing:-.025em}
+.motion-visible,.reveal.motion-visible{animation:dd-appear 280ms var(--ease) both}
+@keyframes dd-appear{from{opacity:.92;translate:0 7px}to{opacity:1;translate:0 0}}
+@keyframes dd-menu{from{opacity:.6;translate:0 -5px}to{opacity:1;translate:0 0}}
+@media (min-width:900px){
+  .hero-copy h1{font-size:clamp(3rem,5.1vw,4.55rem)}
+}
+@media (max-width:899px){
+  .js .site-nav.is-open{animation:dd-menu 150ms var(--ease) both}
+  .site-nav{border-top:1px solid var(--line);padding-top:6px}
+}
+@media(max-width:599px){
+  .hero-copy h1{font-size:clamp(2.1rem,8.9vw,3rem);letter-spacing:-.04em}
+  h2{font-size:clamp(1.75rem,7.3vw,2.35rem)}
+  .hero-copy .lead{font-size:1rem}
+  .hero-visual.hero-visual-hd{border-radius:18px}
+}
+@media(hover:none){
+  .service-card:hover,.portfolio-card:hover{box-shadow:0 9px 26px #0d3a6c0a;border-color:#d9e6f3}
+  .btn:active{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .motion-visible,.reveal.motion-visible,.js .site-nav.is-open{animation:none!important;translate:none!important}
+  .hero-visual-hd.motion-ready .hero-art img,.service-card.tilt-ready,.service-card.tilt-ready:hover{transform:none!important}
+  .btn:active{transform:none}
+}
+@media(forced-colors:active){.hero-copy .accent{background:none;color:CanvasText}}
