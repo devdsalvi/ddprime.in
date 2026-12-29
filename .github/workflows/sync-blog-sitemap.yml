@@ -42,7 +42,15 @@ jobs:
             const fixed = [
               { loc: base + '/', lastmod: null },
               { loc: base + '/blog.html', lastmod: null },
-              { loc: base + '/privacy-policy.html', lastmod: null }
+              { loc: base + '/privacy-policy.html', lastmod: null },
+              { loc: base + '/small-business-development-udaipur/', lastmod: null },
+              { loc: base + '/portfolio/', lastmod: null },
+              { loc: base + '/website-development-udaipur/', lastmod: null },
+              { loc: base + '/digital-marketing-udaipur/', lastmod: null },
+              { loc: base + '/seo-services-udaipur/', lastmod: null },
+              { loc: base + '/gst-registration-udaipur/', lastmod: null },
+              { loc: base + '/itr-filing-udaipur/', lastmod: null },
+              { loc: base + '/trademark-registration-udaipur/', lastmod: null }
             ];
             const xmlEscape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
             const entries = fixed.concat(posts.map(post => ({
